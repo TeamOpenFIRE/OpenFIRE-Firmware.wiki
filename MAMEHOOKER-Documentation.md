@@ -14,7 +14,7 @@
 * On Windows, MAMEHOOKER requires running with Administrative privileges - otherwise, you'll have an abstract error regarding a DLL file.
 * On Linux, MAMEHOOKER requires a wineprefix with the `vbrun6` (Visual Basic 6 Runtime) winetricks verb. This will only work with games running *in the same prefix* and, obviously, only works with Windows games run through Wine (afaik, there is no such outputs support in any native Linux program or emulator... for the two programs that would use it, MAME & RetroArch, anyways).
 
-To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the Arduino's COM port is mapped relative to its intended player number - so if your gun is intended to be Player 1, it has to be COM1, Player 2 is COM2, etc. Mamehook will only see up to COM4, and it's expected that your gun is dedicated to the appropriate slot.
+To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the microcontroller's COM port is mapped relative to its intended player number - so if your gun is intended to be Player 1, it has to be COM1, Player 2 is COM2, etc. Mamehook will only see up to COM4, and it's expected that your gun is dedicated to the appropriate slot.
 
 * **To set a COM port on Windows:**
   * While the device is plugged in, go to Device Manager and under the *"Ports (COM & LPT)"* device category, right click on the one that's likely to be your gun (for me, it mapped by default to COM5/6), and click on **Properties**
@@ -135,10 +135,10 @@ cmw 1 E, cmw 2 E, cmc 1, cmc 2
 
 ## Light Gun Serial Commands
 
-The only other gun system that has MAMEHOOKER compatibility, *GUN4IR,* has seemingly established a common 'language', or a standardized set of shorthand strings that the gun looks for and responds to. *IR-GUN4ALL* does its best to replicate this by implementing the most important and relevant bits that we can use; for documentation purposes, the entire 'language' will be inscribed here, with GUN4ALL-specific notes where needed.
+Other gun systens have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
 
 ### `S` - Start Commands
-Does what it says on the tin, *starts* the serial mode on the gun - GUN4ALL will detect this, flip the `serialMode` switch on, and light the board's builtin &/or external LED (if any) with a mid-intensity gray to indicate this switchover. The START command technically has "modes" that it defines:
+Does what it says on the tin, *starts* the serial mode on the gun - OpenFIRE will detect this, flip the `serialMode` switch on, and light the board's builtin &/or external LED (if any) with a mid-intensity gray to indicate this switchover. The START command technically has "modes" that it defines:
  * `S0` - Start with solenoid enabled
  * `S1` - Start with rumble enabled
  * `S2` - Start with the RED LED enabled
@@ -146,7 +146,7 @@ Does what it says on the tin, *starts* the serial mode on the gun - GUN4ALL will
  * `S4` - Start with the BLUE LED enabled
  * `S6` - Start with everything enabled
 
-...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses. The only thing GUN4ALL looks for is the `S`; everything else is irrelevant.
+...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses. The only thing OpenFIRE looks for is the `S`; everything else is irrelevant.
 
 ### `E` - End Command
 Again, does what it says on the tin; signals the gun to exit serial mode and go back to handling its force feedback internally. Any force feedback ongoing will get shut off, and the LED will likewise turn off. There's only one kind of END command:
@@ -176,6 +176,13 @@ These set different parameters on the gun to tell it how it should behave in the
      * `B` - Life Bar (Life Glyphs otherwise)
 
 OpenFIRE detects all of these commands (and the `MD` types are *exclusive* to OF) except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
+
+### `X` - OpenFIRE Commands
+These are specific to OpenFIRE, which allows for configuring some aspects of the guns on-the-fly.
+ * `XR#` - Remap to (#) Player, where # is the desired player number. All guns default to Player 1 binds, which are Keyboard 1 and 5 for Start/Select
+ * `XA` - Toggle Analog Output mode, which sets the gun to use the virtual gamepad rather than the Mouse/Keyboard. If the gun is already in Analog Output mode, this will toggle it off.
+   * `L` - Force Analog Output to on, with the camera mapped to the left analog stick (X/Y)
+   * `R` - Force Analog Output to on, with the camera mapped to the right analog stick (Rx/Ry)
 
 ### `F` - Force Feedback Commands
 These are the commands that will directly activate/deactivate the gun's peripherals. They are as follows:
