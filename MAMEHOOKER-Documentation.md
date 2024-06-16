@@ -113,7 +113,7 @@ Correlates to **the number of the respective player's status,** *provided by Dem
 
 Now that you know what the outputs are connected to, how do we use them?
 
-If you'd like to send one-off commands *without* using any utility, this can be done with the `echo x > y` command - where `x` is the string to send, and `y` is the device path to send it to. Windows uses `COM#` (where `#` is the gun's COM port), and Linux normally uses a path like `/dev/ttyACM#` (where `#` is an ascending number assigned by the kernel, from first to last plugged in device).
+If you'd like to send one-off commands *without* using any utility, this can be done with the `echo x > y` command - where `x` is the string to send, and `y` is the device path to send it to; for device paths, Windows uses `COM#` (where `#` is the gun's COM port, as denoted in Device Manager), and Linux *normally* uses a path like `/dev/ttyACM#` (where `#` is an ascending number assigned by the kernel, from first to last plugged in device).
 
 For MAMEHOOKER, any output we want will be sent to a COM port, and doing that is pretty simple: every command needs to start with either a COM port **OPEN** (`cmo #`), **WRITE** (`cmw #`), or **CLOSE** (`cmc #`) - where # is the port that it's directed to. Commands need to be done one at a time, with `,` (comma) telling MAMEHOOKER to do these in succession.
 
@@ -137,7 +137,7 @@ cmw 1 E, cmw 2 E, cmc 1, cmc 2
 
 ## Light Gun Serial Commands
 
-Other gun systens have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
+Other gun systems have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
 
 ### `S` - Start Commands
 Does what it says on the tin, *starts* the serial mode on the gun - OpenFIRE will detect this, flip the `serialMode` switch on, and light the board's builtin &/or external LED (if any) with a mid-intensity gray to indicate this switchover. The START command technically has "modes" that it defines:
