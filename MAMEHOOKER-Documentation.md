@@ -95,7 +95,7 @@ The meat and potatoes of the configuration, this is where we associate commands 
 These correlate to the lamps/LEDs of the respective Start Buttons or the Panel of the original arcade cabinet corresponding to the player side, and the marquee lighting. For guns, you'll probably like to set the *LmpStart* for the LEDs.
 
 ### `PX_GunRecoil`
-Correlates to the respective player's gun's **recoil feedback,** (usually) in the form of a solenoid, *provided natively by the game.* You'll want to use these for MAME, but skip this for DemulShooter as they might not have the effect you'll anticipate (*Operation G.H.O.S.T.* being an example where this doesn't work well).
+Correlates to the respective player's gun's **recoil feedback,** (usually) in the form of a solenoid, *provided natively by the game.* Note that for some games with DemulShooter-provided feedback, this output channel might not have the effect you'll anticipate (*Operation G.H.O.S.T.* being an example where this doesn't work well).
 
 ### `PX_GunMotor`
 Correlates to the respective player's gun's **rumble motor,** *provided natively by the game.* This can either be the primary form of force feedback in some games (like *Kidou Senshi Gundam: Spirits of Zeon*), or used more conventionally as a subtle feedback during certain game events (as is the case in the *Haunted Museum* games).
@@ -106,12 +106,14 @@ Correlates to the respective player's gun's ***custom solenoid feedback***, *pro
 ### `PX_Damaged`
 Correlates to the respective player's gun's **vibration feedback when they're damaged,** *provided by DemulShooter.* If your game uses `GunMotor` already, you'll probably want to pick either one or the other, or else you won't be able to tell the difference!
 
-### `PX_Ammo/Clip/Life`
-The number of the respective player's status. I believe these are used for seven-segment displays primarily, but *Aliens Extermination* used it originally for the Pulse Rifle's ammo counter. This is for extra peripherals of the arcade cabinet, not used by GUN4ALL.
+### `PX_Ammo/Life`
+Correlates to **the number of the respective player's status,** *provided by DemulShooter.* Ammo is for current ammo on the player's weapon, and Life for the player's lives count (0-9+) or life percentage (0-100), depending on the game's life system - i.e. those with *life icons* vs. life bars/percentage out of 100%. This is used mainly for representing these values on OLED displays, if available.
 
 ## Opening, Writing to, and Closing COM Ports
 
 Now that you know what the outputs are connected to, how do we use them?
+
+If you'd like to send one-off commands *without* using any utility, this can be done with the `echo x > y` command - where `x` is the string to send, and `y` is the device path to send it to. Windows uses `COM#` (where `#` is the gun's COM port), and Linux normally uses a path like `/dev/ttyACM#` (where `#` is an ascending number assigned by the kernel, from first to last plugged in device).
 
 For MAMEHOOKER, any output we want will be sent to a COM port, and doing that is pretty simple: every command needs to start with either a COM port **OPEN** (`cmo #`), **WRITE** (`cmw #`), or **CLOSE** (`cmc #`) - where # is the port that it's directed to. Commands need to be done one at a time, with `,` (comma) telling MAMEHOOKER to do these in succession.
 
