@@ -14,8 +14,5 @@ To send these commands, use:
 
 OpenFIRE commands are as follows:
  * `XR#` - Remap to (#) Player, where # is the desired player number. Guns default to the respective keyboard binds for the Basic TinyUSB Identifier selected in the OpenFIRE App, or else falling back to Player 1 binds `1` & `5` for Start & Select for any custom Product ID.
- * `XA` - Toggle Analog Output mode, which sets the gun to use the virtual gamepad rather than the Mouse/Keyboard. If the gun is already in Analog Output mode, this will toggle it off.
-   * `L` - Force Analog Output to on, with the camera mapped to the left analog stick (X/Y)
-   * `R` - Force Analog Output to on, with the camera mapped to the right analog stick (Rx/Ry)
  * `XI#` - Sets Autofire interval (either set via hardware switch, or from an `M8x2`/`M8x1` command); either 2, 3, or 4.
  
