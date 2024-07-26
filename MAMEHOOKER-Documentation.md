@@ -156,21 +156,36 @@ Again, does what it says on the tin; signals the gun to exit serial mode and go 
 
 ### `M` - Mode Commands
 These set different parameters on the gun to tell it how it should behave in the game. The different "modes" are:
+ * `M0` - Device Output Mode
+   * `x0` - Mouse & Keyboard
+   * `x1` - Gamepad, w/ Camera mapped to Right Stick
+     * `L` - Maps Camera to Left Stick instead (**OpenFIRE exclusive**)
+   * `x2` - 'Hybrid'
  * `M1` - Offscreen Firing Mode
-   * `x0` - Disabled
-   * `x1` - Fire in bottom-left corner
+   * `x0` - Disabled (*not used in OpenFIRE*)
+   * `x1` - Fire in bottom-left corner (*not used in OpenFIRE*)
    * `x2` - Offscreen Button Mode enabled (i.e. offscreen trigger pulls generates a Right Click instead of a Left Click)
-   * `x3` - "True Offscreen Firing mode" enabled (i have no idea what this means)
+   * `x3` - Normal shot (*always on when Offscreen Button Mode isn't set in OpenFIRE*)
+ * `M2` - Pedal Mapping
+   * `x0` - Separate Button (as mapped)
+   * `x1` - As Right Mouse
+   * `x2` - As Middle Mouse (**OpenFIRE exclusive**)
  * `M3` - Aspect Ratio correction
    * `x0` - Fullscreen
-   * `x1` - 4:3 mode
- * `M5` - Auto Reload
+   * `x1` - 4:3 Correction
+ * `M4` - Temp Sensor Control (*not used in OpenFIRE*)
    * `x0` - Disabled
    * `x1` - Enabled
- * `M8` - Autofire Mode
+ * `M5` - Auto Reload (*not used in OpenFIRE*)
    * `x0` - Disabled
-   * `x1` - Auto fire on
-   * `x2` - Auto fire always on
+   * `x1` - Enabled
+ * `M6` - Rumble Only Mode
+   * `x0` - Disabled (Solenoid allowed)
+   * `x1` - Enabled (Solenoid disabled, Rumble enabled)
+ * `M8` - Autofire Mode
+   * `x0` - Disabled (*sustained fire is kept enabled in OpenFIRE*) 
+   * `x1` - Auto fire on (*enables Burst Fire in OpenFIRE*)
+   * `x2` - Auto fire always on rapid fire
  * `MD` - Display Mode (**OpenFIRE exclusive**)
    * `x1` - Life Only
    * `x2` - Ammo Only
@@ -178,13 +193,6 @@ These set different parameters on the gun to tell it how it should behave in the
      * `B` - Life Bar (Life Glyphs otherwise)
 
 OpenFIRE detects all of these commands (and the `MD` types are *exclusive* to OF) except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
-
-### `X` - OpenFIRE Commands
-These are specific to OpenFIRE, which allows for configuring some aspects of the guns on-the-fly.
- * `XR#` - Remap to (#) Player, where # is the desired player number. Guns default to the respective keyboard binds for the Basic TinyUSB Identifier selected in the OpenFIRE App, or else falling back to Player 1 binds `1` & `5` for Start & Select for any custom Product ID.
- * `XA` - Toggle Analog Output mode, which sets the gun to use the virtual gamepad rather than the Mouse/Keyboard. If the gun is already in Analog Output mode, this will toggle it off.
-   * `L` - Force Analog Output to on, with the camera mapped to the left analog stick (X/Y)
-   * `R` - Force Analog Output to on, with the camera mapped to the right analog stick (Rx/Ry)
 
 ### `F` - Force Feedback Commands
 These are the commands that will directly activate/deactivate the gun's peripherals. They are as follows:
