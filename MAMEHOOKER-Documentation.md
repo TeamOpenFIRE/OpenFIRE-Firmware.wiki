@@ -137,7 +137,7 @@ cmw 1 E, cmw 2 E, cmc 1, cmc 2
 
 ## Light Gun Serial Commands
 
-Other gun systems have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
+Other gun systems have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for public documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
 
 ### `S` - Start Commands
 Does what it says on the tin, *starts* the serial mode on the gun - OpenFIRE will detect this, flip the `serialMode` switch on, and light the board's builtin &/or external LED (if any) with a mid-intensity gray to indicate this switchover. The START command technically has "modes" that it defines:
@@ -192,33 +192,42 @@ These set different parameters on the gun to tell it how it should behave in the
    * `x3` - Life & Ammo Splitscreen
      * `B` - Life Bar (Life Glyphs otherwise)
 
-OpenFIRE detects all of these commands (and the `MD` types are *exclusive* to OF) except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
+OpenFIRE detects all of these commands except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
+
+### `R` - Pulse Override Commands
+When using force feedback devices in Pulse mode (more in the next section), these set custom overrides on how the pulses behave for the current serial session:
+ * `R0` - Solenoid
+ * `R1` - Rumble Motor
+ * `R2` - RGB Red LED
+ * `R3` - RGB Green LED
+ * `R4` - RGB Blue LED
+   * (For ANY of the above devices:) 
+   * `x0x#` - Pulse "ON" length, where # is the amount of time (in ms) the FFB device is engaged ON (draws power) in a pulse event.
+   * `x1x#` - Pulse "OFF" length, where # is the amount of time (in ms) the FFB device is engaged OFF (doesn't draw power) between pulses.
+   * `x2x#` - "Analog" output, which seems to go unused as far as anyone can tell.
 
 ### `F` - Force Feedback Commands
 These are the commands that will directly activate/deactivate the gun's peripherals. They are as follows:
  * `F0` - Solenoid
    * `x0` - Off
    * `x1` - On
-   * `x2` - Pulse
-     * `x#` - Number of pulses, from 0 (none) to 255 (too many)
+   * `x2x#` - Pulse (gun handles on/off), where # is the number of pulses to queue (from 0-255). NOTE: a count of 0 is the same as requesting a count of 1, so long as no pulses are currently queued.
  * `F1` - Rumble
    * `x0` - Off
    * `x1` - On
-   * `x2` - Pulse
-     * `x#` - Number of pulses, from 0 (none) to 255 (too many)
+   * `x2x#` - Pulse (gun handles on/off), where # is the number of pulses to queue (from 0-255). NOTE: a count of 0 is the same as requesting a count of 1, so long as no pulses are currently queued.
  * `F2` - RGB Red Channel
  * `F3` - RGB Green Channel
  * `F4` - RGB Blue Channel
+   * (For ALL RGB commands:)
    * `x0` - Off
-   * `x1` - On
-     * `x#` - Strength of color, from 0 (off) to 255 (full intensity)
-   * `x2` - Pulse
-     * `x#` - Number of pulses, from 0 (none) to 255 (too many)
+   * `x1x#` - On, where # determines the strength of the color (from 0=off to 255=max)
+   * `x2x#` - Pulse (gun handles on/off), where # is the number of pulses to queue (from 0-255). NOTE: a count of 0 is the same as requesting a count of 1, so long as no pulses are currently queued.
  * `FD` - Display Event (**OpenFIRE exclusive**)
    * `Ax#` - New Ammo Count
    * `Lx#` - New Life Count
 
-The peripheral on/off signals are pretty straightforward, but the pulses bit is the amount that the gun itself is supposed to "pulse" the specific peripheral for on its own - or an automated ramping/descending action of each bit, where appropriate. OpenFIRE supports all of these commands, with LED events being reflected in 4-pin LEDs, onboard NeoPixels, and external NeoPixels *that aren't marked as static*.
+The peripheral on/off signals are straightforward (keeping in mind that Solenoids will forcefully shut off after a set time of being enabled), but the pulses bit is the amount that the gun itself is supposed to "pulse" the specific peripheral for on its own - or an automated ramping/descending action of each bit, where appropriate. OpenFIRE supports all of these commands, with LED events being reflected in 4-pin LEDs, onboard NeoPixels, and external NeoPixels *that aren't marked as static*.
 
 These commands can be combined - so if you want to have a command both pull the solenoid and start the motor, you'll make that command:
 ```
