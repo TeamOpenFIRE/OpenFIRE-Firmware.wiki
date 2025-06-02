@@ -14,5 +14,5 @@ To send these commands, use:
 
 OpenFIRE commands are as follows:
  * `XR#` - Remap to (#) Player, where # is the desired player number. Guns default to the respective keyboard binds for the Basic TinyUSB Identifier selected in the OpenFIRE App, or else falling back to Player 1 binds `1` & `5` for Start & Select for any custom Product ID.
- * `XI#` - Sets Autofire interval (either set via hardware switch, or from an `M8x2`/`M8x1` command); either 2, 3, or 4.
+ * `XI#` - Sets Autofire interval (either set via hardware switch, or from an `M8x2`/`M8x1` command); 0 for normal OFF wait lengths, 1 for doubled OFF wait lengths.
  
