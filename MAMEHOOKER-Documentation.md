@@ -10,6 +10,8 @@
 
 [MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) is... *complicated,* as the force feedback capabilities are all controlled from ini files (herein referred to as "configuration files") in `MAMEHOOKER/ini/MAME`. And rather than keeping plaintext codes a *secret*, we maintain extensive documentation here about all the odds and ends of getting game-controlled force feedback for the currently compatible gun systems--primarily focusing on OpenFIRE, though most of this still applies to certain other systems, unless otherwise noted.
 
+###### ([Direct DL link for MameHooker 5.1 in case of issues](http://dragonking.arcadecontrols.com/files/mamehooker5.1.rar))
+
 ### Setup:
 * On Windows, MAMEHOOKER requires running with Administrative privileges - otherwise, you'll have an abstract error regarding a DLL file.
 * On Linux, MAMEHOOKER requires a wineprefix with the `vbrun6` (Visual Basic 6 Runtime) winetricks verb. This will only work with games running *in the same prefix* and, obviously, only works with Windows games run through Wine (afaik, there is no such outputs support in any native Linux program or emulator... for the two programs that would use it, MAME & RetroArch, anyways).
